@@ -1,0 +1,40 @@
+No 1 Explain what NoSQL is based on your own understanding!
+NoSQL is a type of database designed to store data with inconsistent structures. For instance, in Instagram user profiles, some users might have certain fields while others don't. This would be problematic in SQL due to rigid formatting requirements, but NoSQL handles this easily thanks to its flexibility. In NoSQL, the querying method depends on the specific type, as NoSQL isn't a 'one-size-fits-all' solution. There are several types, such as:
+
+Document-based (e.g., MongoDB): Data is stored in JSON-like formats.
+Key-Value (e.g., Redis): Functions like a dictionary.
+Column-based (e.g., Cassandra).
+Graph-based (e.g., Neo4j)."
+
+No 2 Explain when to use NoSQL versus a Relational Database Management System (RDBMS)!
+First, in terms of data types: if the data is structured and requires relationships between tables, an RDBMS is more suitable. Conversely, if the data is unstructured and needs flexibility, NoSQL is the way to go. Second, regarding scalability: an RDBMS is better for vertical scaling (upgrading to a more powerful server), while NoSQL excels at horizontal scaling, especially when data needs to be distributed across multiple servers. Lastly, for access speed: NoSQL is faster for high-volume, simultaneous write operations. However, an RDBMS is superior when it comes to handling complex queries."
+
+No 3 Mention two examples of NoSQL tools or platforms other than Elasticsearch, along with their respective advantages!
+1. MongoDB
+Pros (Advantages):
+Flexible: Every document can have a different structure (schema-less).
+Nested Data: Easily stores nested or hierarchical data structures.
+High Performance: Very fast search operations using indexing.
+
+Cons (Disadvantages):
+Complex Queries: Inefficient for complex queries that require relationships across multiple collections (not ideal for heavy joins).
+
+2. Neo4j (Graph-based)
+Pros (Advantages):
+Relationship-Centric: Excels at handling data with highly complex, interconnected relationships.
+No Joins Needed: Relationships are stored explicitly, so there is no need for expensive JOIN operations.
+
+Cons (Disadvantages):
+Specific Use Case: Less suitable for simple data that doesn't have many complex interconnections.
+
+No 4 Explain what you know about Airflow using your own words and understanding!
+Airflow is an orchestration tool used to automate and schedule repetitive tasks. The tasks are broken down into smaller units called Tasks, and these tasks are organized into a DAG (Directed Acyclic Graph) — a workflow that has a clear direction, runs in sequence, and cannot go back to a previous task. Airflow also makes monitoring easier through color-coded task status visualization and logs that can be checked per task.
+
+No 5 Explain what you know about Great Expectations based on your own understanding!
+Great Expectations is a tool used to validate cleaned data before it is loaded into Elasticsearch. The validation itself is based on the expectations defined by the user. For example, I don't want any missing values or duplicates in the data that has already gone through the Data Cleaning task in the DAGs — if the validation fails, the Data Cleaning task needs to be fixed. In short, Great Expectations acts as a data quality control gate.
+
+No 6 Explain your understanding of Batch Processing, including its definition, common use cases, and typical tools!
+Batch Processing is a method where a large volume of data is collected and processed together in a single run, usually at scheduled intervals.
+
+Use Case: Daily sales summaries or electricity bills that processed monthly.
+Tools: While Python is great for smaller batches, industry-scale processing often uses Apache Spark or Hadoop for distributed computing

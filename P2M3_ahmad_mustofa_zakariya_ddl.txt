@@ -1,0 +1,25 @@
+URL Dataset : https://www.kaggle.com/datasets/uom190346a/e-commerce-customer-behavior-dataset
+
+DDL Syntax to Create Table
+CREATE TABLE table_m3 (
+    "Customer ID" INT PRIMARY KEY,
+    "Gender" VARCHAR(10),
+    "Age" INT,
+    "City" VARCHAR(50),
+    "Membership Type" VARCHAR(20),
+    "Total Spend" NUMERIC,
+    "Items Purchased" INT,
+    "Average Rating" NUMERIC,
+    "Discount Applied" BOOLEAN,
+    "Days Since Last Purchase" INT,
+    "Satisfaction Level" VARCHAR(20)
+);
+
+DML Syntax to Insert data into table :
+COPY table_m3 ("Customer ID", "Gender", "Age", "City", "Membership Type", "Total Spend", "Items Purchased", "Average Rating", "Discount Applied", "Days Since Last Purchase", "Satisfaction Level")
+FROM '/tmp/customer_behavior_raw.csv'
+DELIMITER ','
+CSV HEADER;
+
+Note : Here I try to copy dataset file into container since it is unable to directly import or COPY it. And here is the command on terminal 
+docker cp "C:\Workspaces\Hacktiv8\Phase_2\p2-ftds-m3-AhmadMustofaZakariya\P2M3_ahmad_mustofa_zakariya_data_raw.csv" postgres:/tmp/customer_behavior_raw.csv 
