@@ -24,3 +24,6 @@ Thumbs.db
 
 # Airflow config
 airflow_ES.yaml
+
+# Airflow dags folder
+dags/
